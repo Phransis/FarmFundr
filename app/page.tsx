@@ -1,65 +1,145 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-gradient-to-b from-green-50 to-white text-gray-800">
+
+
+      {/* Hero Section */}
+      <section className="flex flex-col md:flex-row items-center justify-between px-10 py-20 max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="md:w-1/2"
+        >
+          <h2 className="text-5xl font-bold text-green-800 leading-tight mb-6">
+            Empowering African Farmers with{" "}
+            <span className="text-green-600">Blockchain Crowdfunding</span>
+          </h2>
+          <p className="text-lg mb-8 text-gray-600">
+            FarmFundr connects farmers directly with funders through Hedera’s
+            fast, low-cost, and eco-friendly blockchain. Every contribution
+            grows a sustainable future.
           </p>
+          <div className="flex space-x-4">
+            <Link href="/dashboard">
+              <button className="bg-green-700 text-white px-6 py-3 rounded-full hover:bg-green-800 transition">
+                Launch Campaign
+              </button>
+            </Link>
+            <Link href="about">
+              <button className="border-2 border-green-700 text-green-700 px-6 py-3 rounded-full hover:bg-green-700 hover:text-white transition">
+                Learn More
+              </button>
+            </Link>
+          </div>
+        </motion.div>
+
+        <motion.img
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          src="/farmers-hero.png"
+          alt="Farmers"
+          className="w-full md:w-1/2 mt-10 md:mt-0 rounded-2xl shadow-xl"
+        />
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-green-50">
+        <div className="max-w-6xl mx-auto px-10 text-center">
+          <h3 className="text-4xl font-bold text-green-800 mb-10">
+            Why FarmFundr?
+          </h3>
+          <div className="grid md:grid-cols-3 gap-10">
+            {[
+              {
+                title: "Transparent Crowdfunding",
+                desc: "All transactions recorded on Hedera ensure full transparency and accountability.",
+                icon: "💡",
+              },
+              {
+                title: "Instant Payments",
+                desc: "Integrations with PayPal USD and Yellow Network enable seamless cross-border payments.",
+                icon: "⚡",
+              },
+              {
+                title: "Secure Smart Contracts",
+                desc: "Using EVVM and Hedera Agent Kit for secure, automated funding distribution.",
+                icon: "🔐",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ scale: 1.05 }}
+                className="bg-white p-8 rounded-2xl shadow-md"
+              >
+                <div className="text-5xl mb-4">{item.icon}</div>
+                <h4 className="text-2xl font-semibold mb-3 text-green-700">
+                  {item.title}
+                </h4>
+                <p className="text-gray-600">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* How It Works */}
+      <section id="how" className="py-20 px-10 max-w-6xl mx-auto text-center">
+        <h3 className="text-4xl font-bold text-green-800 mb-10">
+          How It Works
+        </h3>
+        <div className="grid md:grid-cols-3 gap-10">
+          {[
+            {
+              step: "1",
+              title: "Create Campaign",
+              desc: "Farmers create campaigns verified on-chain.",
+            },
+            {
+              step: "2",
+              title: "Fund & Support",
+              desc: "Donors support via crypto or fiat payments.",
+            },
+            {
+              step: "3",
+              title: "Grow & Earn",
+              desc: "Funds are released transparently and monitored through smart contracts.",
+            },
+          ].map((item, i) => (
+            <div key={i} className="bg-green-100 p-8 rounded-2xl shadow-md">
+              <div className="text-4xl font-bold text-green-700 mb-3">
+                {item.step}
+              </div>
+              <h4 className="text-2xl font-semibold mb-2">{item.title}</h4>
+              <p className="text-gray-700">{item.desc}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Footer */}
+      <footer
+        id="contact"
+        className="bg-green-800 text-white py-10 text-center"
+      >
+        <h4 className="text-2xl font-semibold mb-2">Join the Movement 🌍</h4>
+        <p className="mb-6">
+          Empower African farmers. Invest in the future of sustainable
+          agriculture.
+        </p>
+        <button className="bg-white text-green-800 font-semibold px-6 py-3 rounded-full hover:bg-green-100">
+          Get Started
+        </button>
+        <p className="mt-6 text-sm text-green-200">
+          © {new Date().getFullYear()} FarmFundr — Built on Hedera
+        </p>
+      </footer>
+    </main>
   );
 }
