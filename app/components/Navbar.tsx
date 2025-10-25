@@ -13,7 +13,7 @@ export default function Navbar() {
           <Link href="#how" className="hover:text-green-600">
             How It Works
           </Link>
-          <Link href="#contact" className="hover:text-green-600">
+          <Link href="campaigns" className="hover:text-green-600">
             Contact
           </Link>
           <Link

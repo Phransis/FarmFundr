@@ -14,6 +14,7 @@ export default function Dashboard() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
+    console.log("Creating campaign with data:", form);
     const data = await res.json();
     setLoading(false);
     if (data.message) {

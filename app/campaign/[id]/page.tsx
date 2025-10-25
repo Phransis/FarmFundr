@@ -24,7 +24,7 @@ const handleFund = async () => {
     body: JSON.stringify({ walletId: userWallet, amount: 10 }), // reward amount
   });
   const data = await res.json();
-  alert("🎉 You’ve received AgroTokens for supporting this farmer!");
+  alert("🎉 You’ve received FarmFundr for supporting this farmer!");
 };
 
 
